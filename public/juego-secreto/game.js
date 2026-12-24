@@ -2,6 +2,40 @@ const names=['Asier','Santiago','Joaquín']
 const normalize=s=>s.trim().toLowerCase().normalize('NFD').replace(/\u0301/g,'')
 const message=$('message'), actions=$('actions'), back=$('back'), lever=$('lever')
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const sound=$('sound'), buffers={}
+let context,output
+try{sound.setAttribute('aria-pressed',localStorage.getItem('regalo:audio')!=='off')}catch{}
+function enableAudio(){
+ if(sound.getAttribute('aria-pressed')!=='true')return
+ try{
+  if(!context){
+   context=new AudioContext()
+   output=context.createGain()
+   output.connect(context.destination)
+   for(const [name,data] of Object.entries(clips)){
+    const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0))
+    context.decodeAudioData(bytes.buffer,buffer=>{buffers[name]=buffer},()=>{})
+   }
+  }
+  output.gain.value=.7
+  if(context.state!=='running')context.resume().catch(()=>{})
+ }catch{sound.hidden=true}
+}
+function effect(name,rate=1){
+ if(!buffers[name]||sound.getAttribute('aria-pressed')!=='true')return
+ const source=context.createBufferSource()
+ source.buffer=buffers[name]
+ source.playbackRate.value=rate
+ source.connect(output)
+ source.start()
+}
+sound.onclick=()=>{
+ const on=sound.getAttribute('aria-pressed')!=='true'
+ sound.setAttribute('aria-pressed',on)
+ try{localStorage.setItem('regalo:audio',on?'on':'off')}catch{}
+ if(on)enableAudio()
+ else if(output)output.gain.value=0
+}
 const symbols=[cherry,seven,bell,heart]
 const reels=symbols.slice(0,3).map(src=>{
  const div=document.createElement('div'),img=new Image()
@@ -42,6 +76,7 @@ function login(){
    input.select()
    return
   }
+  enableAudio()
   const state=read()
   goal=state?.goal??1+Math.floor(Math.random()*3)
   turn=state?.turn??0
@@ -72,6 +107,9 @@ function ready(){
 function spin(){
  if(!player||busy||turn>=goal)return
  busy=true
+ enableAudio()
+ if(!reduce)effect('spin',.8)
+ let stopped=0
  back.hidden=lever.disabled=actions.lastChild.disabled=true
  turn++
  save()
@@ -85,6 +123,10 @@ function spin(){
   reels.forEach((img,i)=>{
    const stop=reduce?350:1190+530*i
    if(t>=stop){
+    if(i>=stopped){
+     stopped=i+1
+     if(!reduce||i===2)effect('stop')
+    }
     img.style.transform=''
     img.src=result[i]
    }else if(!reduce){
@@ -97,7 +139,7 @@ function spin(){
   if(t<(reduce?400:2500))return requestAnimationFrame(frame)
   busy=false
   back.hidden=false
-  if(turn===goal){win();if(!reduce)celebrate()}
+  if(turn===goal){win();effect('win');if(!reduce)celebrate()}
   else ready()
  }
  requestAnimationFrame(frame)

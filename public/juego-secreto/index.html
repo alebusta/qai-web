@@ -49,6 +49,9 @@ main{margin:auto;width:min(99vw,calc(97dvh - 76px),720px)}
 .instructions{position:relative;margin:8px auto 0;text-align:center;color:#fff5db;font:600 clamp(14px,2vh,17px)/1.5 system-ui,sans-serif;text-shadow:0 1px 4px #100820,0 0 7px #100820}
 .instructions b{font: .88em Pixel,monospace;color:#ffdb57}
 @media(max-height:480px) and (orientation:portrait){main{width:99vw}}
+#sound{position:fixed;right:8px;top:8px;width:44px;height:44px;background:#170f36cf;color:#ffdf75;border:2px solid #785492;display:grid;place-items:center}
+#sound svg{width:26px;fill:currentColor}
+#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
 </style>
 <canvas id="sky"></canvas>
 <div>
@@ -63,6 +66,14 @@ main{margin:auto;width:min(99vw,calc(97dvh - 76px),720px)}
 <p class="instructions">Ingresa tu nombre. Tienes 3 intentos<br>para ganar el premio mayor con <b aria-label="tres sietes">777</b>.</p>
 </div>
 <canvas id="rain"></canvas>
+<button id="sound" aria-label="Sonido" aria-pressed="true">
+ <svg viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M2 9h4V7h2V5h2V3h2v18h-2v-2H8v-2H6v-2H2z"/>
+  <path class="on" d="M14 8h2v2h2v4h-2v2h-2v-2h2v-4h-2zM17 4h2v2h2v3h2v6h-2v3h-2v2h-2v-2h2v-3h2V9h-2V6h-2z"/>
+  <path class="off" d="M15 9l7 7m0-7-7 7" fill="none" stroke="currentColor" stroke-width="2"/>
+ </svg>
+</button>
 <script src="art.js"></script>
+<script src="sounds.js"></script>
 <script src="game.js"></script>
 </html>
