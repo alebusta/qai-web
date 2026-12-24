@@ -56,6 +56,11 @@ section{gap:2cqw}
 #sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
 #transfer{position:relative;margin:8px auto 0;width:fit-content;max-width:94vw;padding:8px 14px;text-align:center;text-wrap:balance;background:#201438;border:2px solid #ffcc59;color:#fff5cd;font:600 clamp(15px,2.2vh,19px)/1.3 system-ui,sans-serif}
 main:has(+ #transfer:not([hidden])){width:min(99vw,calc(96dvh - 76px),720px)}
+body{grid-template-rows:1fr auto;overflow:auto}
+footer{position:relative;font-size:clamp(10px,1.55vh,14px);color:#f0cfdf;text-shadow:0 2px #401e55;padding:6px 0 max(12px,env(safe-area-inset-bottom))}
+main{margin:auto;width:min(99vw,calc(94dvh - 30px),720px)}
+main:has(+ #transfer:not([hidden])){width:min(99vw,calc(94dvh - 104px),720px)}
+@media(orientation:portrait){main,main:has(+ #transfer:not([hidden])){width:min(99vw,720px)}}
 </style>
 <canvas id="sky"></canvas>
 <div>
@@ -74,6 +79,7 @@ main:has(+ #transfer:not([hidden])){width:min(99vw,calc(96dvh - 76px),720px)}
 </main>
 <p id="transfer" role="status" hidden>El premio ha sido transferido a tu cuenta.</p>
 </div>
+<footer>qai - labs</footer>
 <canvas id="rain"></canvas>
 <button id="sound" aria-label="Sonido" aria-pressed="true">
  <svg viewBox="0 0 24 24" aria-hidden="true">

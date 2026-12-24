@@ -48,16 +48,23 @@ const reels=symbols.slice(0,3).map(src=>{
  return img
 })
 let player,turn,goal,busy=false
-const key=()=> 'regalo:v2:'+player
+const key=name=> 'regalo:v2:'+name
 const memory={}
 function save(){
  if(player===tester)return
  memory[player]={turn,goal}
- try{localStorage.setItem(key(),JSON.stringify(memory[player]))}catch{}
+ try{localStorage.setItem(key(player),JSON.stringify(memory[player]))}catch{}
 }
-function read(){
- if(player===tester)return
- try{return JSON.parse(localStorage.getItem(key()))||memory[player]}catch{return memory[player]}
+function read(name=player){
+ if(name===tester)return
+ try{return JSON.parse(localStorage.getItem(key(name)))||memory[name]}catch{return memory[name]}
+}
+function otherGame(){
+ return player!==tester && names.some(name=>name!==player && read(name)?.turn>0)
+}
+function blocked(){
+ login()
+ show('Partida ya iniciada. Usa el nombre original.',true)
 }
 function show(text,small=false){
  message.className=small?'small':''
@@ -98,6 +105,7 @@ function login(){
  }
 }
 function startGame(){
+ if(otherGame()&&!read()?.turn)return blocked()
  $('transfer').hidden=true
  const state=read()
  goal=state?.goal??winningTurn()
@@ -127,7 +135,19 @@ function ready(){
  lever.disabled=false
 }
 function spin(){
- if(!player||busy||turn>=goal)return
+ if(!player||busy||lever.disabled||turn>=goal)return
+ if(player!==tester && navigator.locks){
+  return navigator.locks.request('regalo:v2',beginSpin)
+ }
+ beginSpin()
+}
+function beginSpin(){
+ if(!player||busy||lever.disabled||turn>=goal)return
+ if(player!==tester){
+  const saved=read()
+  if(otherGame()&&!saved?.turn)return blocked()
+  if(saved&&(saved.turn!==turn||saved.goal!==goal))return startGame()
+ }
  busy=true
  enableAudio()
  if(!reduce)effect('spin',.8)
