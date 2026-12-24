@@ -45,8 +45,13 @@ section{gap:2cqw}
 #back{font-size:1.85cqw}
 @media(max-width:520px){input{font: bold 16px monospace}#back{height:10%;top:86.5%;font-size:2.22cqw}#actions form button{font-size:2.8cqw}}
 @media(max-height:480px) and (orientation:portrait){body{min-height:115vw;overflow:auto}main{width:99vw}}
+main{margin:auto;width:min(99vw,calc(97dvh - 76px),720px)}
+.instructions{position:relative;margin:8px auto 0;text-align:center;color:#fff5db;font:600 clamp(14px,2vh,17px)/1.5 system-ui,sans-serif;text-shadow:0 1px 4px #100820,0 0 7px #100820}
+.instructions b{font: .88em Pixel,monospace;color:#ffdb57}
+@media(max-height:480px) and (orientation:portrait){main{width:99vw}}
 </style>
 <canvas id="sky"></canvas>
+<div>
 <main>
 <canvas id="case" width="220" height="226"></canvas>
 <h1>REGALO<span>SECRETO</span></h1>
@@ -55,6 +60,8 @@ section{gap:2cqw}
 <button id="lever" aria-label="Bajar palanca" disabled></button>
 <button id="back" hidden>‹ VOLVER</button>
 </main>
+<p class="instructions">Ingresa tu nombre. Tienes 3 intentos<br>para ganar el premio mayor con <b aria-label="tres sietes">777</b>.</p>
+</div>
 <canvas id="rain"></canvas>
 <script src="art.js"></script>
 <script src="game.js"></script>
