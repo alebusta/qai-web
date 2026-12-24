@@ -75,6 +75,7 @@ function rollReels(){
  return [seven,seven,options[Math.floor(Math.random()*options.length)]]
 }
 function login(){
+ $('transfer').hidden=true
  $('rules').hidden=false
  player=null
  back.hidden=true
@@ -97,6 +98,7 @@ function login(){
  }
 }
 function startGame(){
+ $('transfer').hidden=true
  const state=read()
  goal=state?.goal??winningTurn()
  turn=state?.turn??0
@@ -165,6 +167,7 @@ function spin(){
  requestAnimationFrame(frame)
 }
 function win(){
+ $('transfer').hidden=false
  lever.disabled=true
  reels.forEach(img=>img.src=seven)
  show('¡Ganaste, '+player+'!')
