@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regalo secreto</title>
+<style>
+@font-face{font-family:Pixel;src:url(pixel.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#17103c;color:#fff5cd;font-family:Pixel,monospace;display:grid;place-items:center;min-height:100vh;min-height:100dvh;overflow:hidden}
+canvas,img{image-rendering:pixelated}
+#sky,#rain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;width:min(99vw,92vh,720px);width:min(99vw,92dvh,720px);aspect-ratio:220/226;container-type:inline-size;filter:drop-shadow(0 10px 16px #17092777)}
+main>*{position:absolute}
+#case{width:100%}
+h1{top:8%;width:100%;font-size:6.85cqw;text-align:center;margin:0;line-height:1.2;color:#fff7c3;text-shadow:0 .56cqw #fe953a,0 1.14cqw #ae3045,0 1.75cqw #120b23}
+h1 span{display:block;color:#ffda4d;text-shadow:0 .59cqw #fc7020,0 1.18cqw #982135,0 1.75cqw #100920}
+#reels{display:flex;justify-content:space-between;left:14.55%;width:70.9%;top:33.63%;height:23.9%}
+.reel{width:31%;height:100%;overflow:hidden;display:grid;align-items:center}
+.reel img{width:100%;display:block}
+section{top:62.4%;width:72%;left:14%;height:24%;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:2.25cqw}
+#message{font-size:3.15cqw;line-height:1.3;text-shadow:0 .45cqw #84284c}
+#actions{display:flex;justify-content:center;gap:1.65cqw}
+button{font:inherit;cursor:pointer;border:none;touch-action:manipulation}
+#actions button{font-size:2.18cqw;background:#ffbe31;color:#441733;padding:0;width:30%;height:8cqw;box-shadow:inset 0 .9cqw #fff480,inset .6cqw 0 #ffdf59,inset -.6cqw 0 #eb8622,0 1.05cqw #c25621,0 1.65cqw #0e0923;outline:.53cqw solid #100921}
+#actions button:hover{background:#ffdf60;transform:translateY(-.4cqw)}
+#actions button:active{transform:translateY(.75cqw)}
+button:focus-visible{outline:.55cqw solid white!important;outline-offset:.65cqw}
+#actions .spin{width:44%;font-size:3.2cqw}
+button:disabled{cursor:default;filter:saturate(.45)}
+#lever{background:transparent;right:0;top:27%;height:32%;width:10%}
+#back{background:none;color:white;left:39%;width:22%;top:89%;height:5.8%;font-size:1.7cqw}
+#lives{display:flex;align-items:center;gap:1cqw;margin-right:2cqw}
+#lives img{width:5cqw}
+.used{filter:grayscale(1);opacity:.32}
+strong{color:#ffda4d;font-size:5.2cqw;text-shadow:0 .65cqw #bc3d35}
+#actions form{display:flex;gap:2cqw;width:94%;justify-content:center}
+input{min-width:0;width:62%;border:.5cqw solid #130a26;box-shadow:0 .55cqw #70557d inset,0 .5cqw #63436b;background:#fff4d7;color:#2a153a;padding:0 2cqw;font:2.6cqw Pixel,monospace;border-radius:0}
+#actions form button{font-size:2.45cqw;width:36%}
+section{gap:2cqw}
+#actions button,input{height:10cqw}
+#message.small{font-size:2.35cqw}
+#message img{width:4.9cqw;vertical-align:middle}
+#actions:has(strong){align-items:center}
+#back{font-size:1.85cqw}
+@media(max-width:520px){input{font: bold 16px monospace}#back{height:10%;top:86.5%;font-size:2.22cqw}#actions form button{font-size:2.8cqw}}
+@media(max-height:480px) and (orientation:portrait){body{min-height:115vw;overflow:auto}main{width:99vw}}
+</style>
+<canvas id="sky"></canvas>
+<main>
+<canvas id="case" width="220" height="226"></canvas>
+<h1>REGALO<span>SECRETO</span></h1>
+<div id="reels"></div>
+<section aria-live="polite"><div id="message"></div><div id="actions"></div></section>
+<button id="lever" aria-label="Bajar palanca" disabled></button>
+<button id="back" hidden>‹ VOLVER</button>
+</main>
+<canvas id="rain"></canvas>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</html>
