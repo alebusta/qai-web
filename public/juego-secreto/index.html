@@ -45,10 +45,12 @@ section{gap:2cqw}
 #back{font-size:1.85cqw}
 @media(max-width:520px){input{font: bold 16px monospace}#back{height:10%;top:86.5%;font-size:2.22cqw}#actions form button{font-size:2.8cqw}}
 @media(max-height:480px) and (orientation:portrait){body{min-height:115vw;overflow:auto}main{width:99vw}}
-main{margin:auto;width:min(99vw,calc(97dvh - 76px),720px)}
-.instructions{position:relative;margin:8px auto 0;text-align:center;color:#fff5db;font:600 clamp(14px,2vh,17px)/1.5 system-ui,sans-serif;text-shadow:0 1px 4px #100820,0 0 7px #100820}
-.instructions b{font: .88em Pixel,monospace;color:#ffdb57}
-@media(max-height:480px) and (orientation:portrait){main{width:99vw}}
+#rules{left:14%;top:32.75%;width:72%;height:26.1%;background:#261635;box-shadow:inset 0 0 0 .9cqw #120c29;text-align:center}
+#rules:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqw}
+#rules strong{font-size:3.35cqw;text-shadow:0 .45cqw #a13232}
+#rules span{font:600 3.6cqw/1.3 system-ui,sans-serif}
+#rules b{font:3.45cqw Pixel,monospace;color:#ffda4d}
+#rules img{width:5cqw;vertical-align:middle}
 #sound{position:fixed;right:8px;top:8px;width:44px;height:44px;background:#170f36cf;color:#ffdf75;border:2px solid #785492;display:grid;place-items:center}
 #sound svg{width:26px;fill:currentColor}
 #sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
@@ -59,11 +61,15 @@ main{margin:auto;width:min(99vw,calc(97dvh - 76px),720px)}
 <canvas id="case" width="220" height="226"></canvas>
 <h1>REGALO<span>SECRETO</span></h1>
 <div id="reels"></div>
+<div id="rules">
+ <div id="hearts" aria-hidden="true"></div>
+ <strong>Tienes 3 intentos</strong>
+ <span>Consigue <b aria-label="tres sietes">777</b> para ganar<br>el premio mayor.</span>
+</div>
 <section aria-live="polite"><div id="message"></div><div id="actions"></div></section>
 <button id="lever" aria-label="Bajar palanca" disabled></button>
 <button id="back" hidden>‹ VOLVER</button>
 </main>
-<p class="instructions">Ingresa tu nombre. Tienes 3 intentos<br>para ganar el premio mayor con <b aria-label="tres sietes">777</b>.</p>
 </div>
 <canvas id="rain"></canvas>
 <button id="sound" aria-label="Sonido" aria-pressed="true">

@@ -60,12 +60,24 @@ function show(text,small=false){
  message.className=small?'small':''
  message.textContent=text
 }
+$('hearts').innerHTML=('<img alt="" src="'+heart+'">').repeat(3)
+function winningTurn(){
+ const roll=Math.random()
+ return roll<.25?1:roll<.60?2:3
+}
+function rollReels(){
+ if(turn===goal)return [seven,seven,seven]
+ if(turn===1&&Math.random()<.5)return [bell,bell,cherry]
+ const options=[cherry,bell,heart].filter(src=>src!==reels[2].src)
+ return [seven,seven,options[Math.floor(Math.random()*options.length)]]
+}
 function login(){
+ $('rules').hidden=false
  player=null
  back.hidden=true
  lever.disabled=true
  reels.forEach((img,i)=>img.src=symbols[i])
- show('¿Cómo te llamas?')
+ show('Ingresa tu nombre')
  actions.innerHTML='<form><input aria-label="Tu nombre" placeholder="Tu nombre" autocomplete="off" maxlength="32" required><button>ENTRAR</button></form>'
  const form=actions.firstChild,input=form.firstChild
  form.onsubmit=e=>{
@@ -76,9 +88,10 @@ function login(){
    input.select()
    return
   }
+  $('rules').hidden=true
   enableAudio()
   const state=read()
-  goal=state?.goal??1+Math.floor(Math.random()*3)
+  goal=state?.goal??winningTurn()
   turn=state?.turn??0
   save()
   back.hidden=false
@@ -115,7 +128,7 @@ function spin(){
  save()
  $('lives').children[3-turn].className='used'
  show('Girando…')
- const result=turn===goal?[seven,seven,seven]:turn===1?[bell,bell,cherry]:[seven,seven,heart]
+ const result=rollReels()
  const start=performance.now()
  function frame(now){
   const t=now-start
