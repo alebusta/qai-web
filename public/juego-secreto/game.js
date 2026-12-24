@@ -1,4 +1,5 @@
-const names=['Asier','Santiago','Joaquín']
+const tester='Ale'
+const names=['Asier','Santiago','Joaquín',tester]
 const normalize=s=>s.trim().toLowerCase().normalize('NFD').replace(/\u0301/g,'')
 const message=$('message'), actions=$('actions'), back=$('back'), lever=$('lever')
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -47,13 +48,15 @@ const reels=symbols.slice(0,3).map(src=>{
  return img
 })
 let player,turn,goal,busy=false
-const key=()=> 'regalo:v1:'+player
+const key=()=> 'regalo:v2:'+player
 const memory={}
 function save(){
+ if(player===tester)return
  memory[player]={turn,goal}
  try{localStorage.setItem(key(),JSON.stringify(memory[player]))}catch{}
 }
 function read(){
+ if(player===tester)return
  try{return JSON.parse(localStorage.getItem(key()))||memory[player]}catch{return memory[player]}
 }
 function show(text,small=false){
@@ -90,14 +93,18 @@ function login(){
   }
   $('rules').hidden=true
   enableAudio()
-  const state=read()
-  goal=state?.goal??winningTurn()
-  turn=state?.turn??0
-  save()
-  back.hidden=false
-  if(turn>=goal)win()
-  else ready()
+  startGame()
  }
+}
+function startGame(){
+ const state=read()
+ goal=state?.goal??winningTurn()
+ turn=state?.turn??0
+ save()
+ reels.forEach((img,i)=>img.src=symbols[i])
+ back.hidden=false
+ if(turn>=goal)win()
+ else ready()
 }
 back.onclick=login
 lever.onclick=spin
@@ -162,6 +169,14 @@ function win(){
  reels.forEach(img=>img.src=seven)
  show('¡Ganaste, '+player+'!')
  actions.innerHTML='<strong>$100.000</strong> <span style="font-size:2.2cqw">PESOS</span>'
+ if(player===tester){
+  const replay=document.createElement('button')
+  replay.textContent='OTRA PARTIDA'
+  replay.style.width='48%'
+  replay.onclick=startGame
+  actions.replaceChildren(replay)
+  show('¡Ganaste $100.000!')
+ }
 }
 function celebrate(){
  const canvas=$('rain'),c=canvas.getContext('2d')
@@ -170,7 +185,7 @@ function celebrate(){
  const start=performance.now()
  function tick(t){
   c.clearRect(0,0,w,h)
-  if(!player||t-start>4800)return
+  if(!player||turn<goal||t-start>4800)return
   for(const [x,y,v,color] of bits){
    c.fillStyle=color
    c.fillRect(x+Math.sin(t/230+y)*42,(t-start)*v*h/1500-y,8,5+Math.sin(t/90+x)*5)
